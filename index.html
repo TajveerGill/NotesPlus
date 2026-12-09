@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f5">
+  <title>Notes+</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#notes" aria-label="Notes+ home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M7 4.5h15l4 4V27a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 6 27V6a1.5 1.5 0 0 1 1-1.5Z" fill="currentColor"/><path d="M21.5 4.8V9h4.2M10 13h10M10 17h10M10 21h7" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/><path d="m22 19 2.3 2.3-5.8 5.8-3.1.8.8-3.1Z" fill="#f2c45a" stroke="#fff" stroke-linejoin="round" stroke-width=".8"/></svg></span><span>Notes+<span class="brand-dot"></span></span></a>
+      <div class="new-item-wrap"><button class="new-note-button" id="new-note-button" type="button" aria-haspopup="menu" aria-expanded="false"><span aria-hidden="true">＋</span> Create new <kbd>N</kbd></button><div class="new-item-menu hidden" id="new-item-menu" role="menu"><button type="button" role="menuitem" data-create-type="note"><span class="menu-item-icon note-icon-notepad" aria-hidden="true"></span><span><strong>New note</strong><small>Write something down</small></span></button><button type="button" role="menuitem" data-create-type="flashcard"><span class="menu-item-icon note-icon-flashcard" aria-hidden="true"></span><span><strong>New flashcard set</strong><small>Group cards by subject</small></span></button></div></div>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Workspace">
+        <button class="nav-item active" data-view="notes" type="button"><span class="nav-icon">▤</span> All notes <span class="nav-count" id="note-count">0</span></button>
+        <button class="nav-item" data-view="flashcards" type="button"><span class="nav-icon">▧</span> Flashcards</button>
+        <button class="nav-item" data-view="calculators" type="button"><span class="nav-icon">∑</span> Calculators</button>
+      </nav>
+      <div class="notes-label-row"><div class="side-label">RECENTS</div><span class="note-sort-label">RECENT</span></div>
+      <div class="note-list" id="note-list" aria-label="Your notes"></div>
+      <div class="sidebar-spacer"></div>
+      <button class="nav-item settings-link" data-view="settings" type="button"><span class="nav-icon">⚙</span> Settings</button>
+      <div class="sidebar-profile"><span class="local-lock" aria-hidden="true">⌑</span><span class="local-data-label">All data saved locally</span></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Toggle sidebar" type="button">☰</button>
+        <div class="breadcrumbs"><span>Workspace</span><span class="crumb-slash">/</span><strong id="breadcrumb-current">All notes</strong></div>
+        <div class="topbar-actions"><label class="search-box"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search notes" aria-label="Search notes"><kbd>Ctrl K</kbd></label><button class="icon-action" id="top-settings" type="button" aria-label="Settings">⚙</button></div>
+      </header>
+
+      <section class="view notes-view" id="notes-view">
+        <div class="empty-notes-state hidden" id="empty-notes-state"><div class="empty-note-icon">✎</div><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR NOTEBOOK</div><h1>No notes yet</h1><p>Your recent notes will show up here. Start with a blank page whenever you're ready.</p><button class="primary-button" id="empty-new-note" type="button"><span>＋</span> Create your first note</button></div>
+        <div class="editor-column" id="editor-column">
+          <div class="editor-heading"><div class="eyebrow"><span class="eyebrow-dot"></span> <span id="note-kind-label">YOUR NOTEBOOK</span> <span class="eyebrow-divider">·</span><span id="note-date">TODAY</span></div><button class="delete-note" id="delete-note-button" type="button" title="Delete note">Delete note</button></div>
+          <input class="note-title" id="note-title" maxlength="120" aria-label="Note title" placeholder="Untitled note">
+          <div class="editor-toolbar" id="editor-toolbar" aria-label="Formatting tools"><span class="format-label">FORMAT</span><button data-insert="**bold text**" title="Insert bold text" type="button"><strong>B</strong></button><button data-insert="*italic text*" title="Insert italic text" type="button"><em>I</em></button><button data-insert="## Heading" title="Insert heading" type="button">H₂</button><i></i><button data-insert="- List item" title="Insert list item" type="button">☷</button><button data-insert="- [ ] Task" title="Insert checklist task" type="button">☐</button><span class="format-spacer"></span><span class="format-mode" id="format-mode">Plain text</span></div>
+          <textarea class="note-body" id="note-body" spellcheck="true" placeholder="Start writing. Your ideas are saved automatically in this browser…" aria-label="Note content"></textarea>
+          <div class="editor-footer"><span id="save-status"><span class="saved-check">✓</span> Saved locally</span><span id="word-count">0 words · 0 characters</span></div>
+        </div>
+        <aside class="note-rail" id="note-rail"><div class="rail-card"><div class="rail-card-icon">✦</div><h3>A little space to think.</h3><p>Capture an idea, make a plan, or write down what you want to remember.</p><div class="rail-rule"></div><div class="rail-tip-title">QUICK TIP</div><p class="rail-tip">Use the toolbar to add headings, lists, and tasks to your notes.</p></div><div class="local-note"><span class="local-lock">⌑</span><span>Private to this browser</span></div></aside>
+      </section>
+
+      <section class="view flashcards-view hidden" id="flashcards-view">
+        <div class="section-intro"><div><div class="eyebrow"><span class="eyebrow-dot"></span> STUDY TOOLS</div><h1>Flashcard sets</h1><p>Organize cards by class, subject, or whatever you’re learning.</p></div><button class="primary-button" id="create-set-open" type="button"><span>＋</span> Create set</button></div>
+        <div class="flashcard-sets-view" id="flashcard-sets-view"><div class="sets-heading"><span id="flashcard-sets-count">0 sets</span><span>Your sets are saved with your notes.</span></div><div class="flashcard-sets-grid" id="flashcard-sets-grid"></div><div class="sets-empty hidden" id="flashcard-sets-empty"><div class="empty-note-icon">▱</div><h2>No flashcard sets yet</h2><p>Create a set, then add as many question and answer cards as you need.</p><button class="primary-button" id="sets-empty-create" type="button"><span>＋</span> Create your first set</button></div></div>
+        <div class="flashcard-study-view hidden" id="flashcard-study-view"><div class="set-toolbar"><button class="quiet-button" id="back-to-sets" type="button">← All sets</button><div class="set-heading"><span>FLASHCARD SET</span><h2 id="active-set-title">Set name</h2><small id="active-set-count">0 cards</small></div><div class="set-actions"><button class="quiet-button" id="add-card-open" type="button">＋ Add card</button><button class="delete-set-button" id="delete-active-set" type="button">Delete set</button></div></div><div class="flashcard-layout"><section class="study-panel"><div class="deck-topline"><span id="card-position">No cards yet</span><span class="keyboard-hint">Click card to flip</span></div><button class="study-card" id="study-card" type="button" aria-label="Flip flashcard"><span class="card-face-label" id="card-face-label">QUESTION</span><span class="card-content" id="card-content">Add your first flashcard to this set.</span><span class="flip-hint">↻ &nbsp; Click to flip</span></button><div class="study-controls"><button class="round-control" id="previous-card" type="button" aria-label="Previous card">←</button><span>Review cards</span><button class="round-control" id="next-card" type="button" aria-label="Next card">→</button></div></section><aside class="deck-sidebar"><div class="deck-side-heading">CARDS IN THIS SET <span id="deck-side-count">0</span></div><div id="flashcard-list" class="flashcard-list"></div></aside></div></div>
+        <form class="card-creator hidden" id="card-creator"><div class="creator-heading"><div><strong>Add a flashcard</strong><span>This card will be saved inside the open set.</span></div><button id="close-card-creator" class="close-button" type="button" aria-label="Close">×</button></div><label for="card-question">Question</label><textarea id="card-question" rows="2" required placeholder="What do you want to remember?"></textarea><label for="card-answer">Answer</label><textarea id="card-answer" rows="3" required placeholder="Write the answer here…"></textarea><div class="creator-actions"><button class="quiet-button" id="cancel-card" type="button">Cancel</button><button class="primary-button" type="submit">Add to set</button></div></form>
+        <form class="card-creator hidden" id="set-creator"><div class="creator-heading"><div><strong>Create a flashcard set</strong><span>Give this group of cards a name.</span></div><button id="close-set-creator" class="close-button" type="button" aria-label="Close">×</button></div><label for="set-title">Set name</label><input id="set-title" required maxlength="80" placeholder="For example, Biology Chapter 1"><div class="creator-actions"><button class="quiet-button" id="cancel-set" type="button">Cancel</button><button class="primary-button" type="submit">Create set</button></div></form>
+      </section>
+
+      <section class="view calculators-view hidden" id="calculators-view">
+        <div class="section-intro"><div><div class="eyebrow"><span class="eyebrow-dot"></span> EVERYDAY TOOLS</div><h1>Calculators</h1><p>Quick arithmetic, scientific functions, and a graphing workspace.</p></div></div>
+        <div class="calculator-tabs" role="tablist" aria-label="Calculator type"><button class="calculator-tab active" type="button" role="tab" aria-selected="true" data-calculator="basic">Basic</button><button class="calculator-tab" type="button" role="tab" aria-selected="false" data-calculator="scientific">Scientific</button><button class="calculator-tab" type="button" role="tab" aria-selected="false" data-calculator="graph">Graphing</button></div>
+        <section class="calculator-panel" id="basic-calculator"><div class="calculator-heading"><div><span>STANDARD</span><h2>Basic calculator</h2></div><span class="calculator-local">Runs in your browser</span></div><label class="calc-display-label" for="basic-expression">Expression</label><input class="calc-display" id="basic-expression" inputmode="decimal" placeholder="0" autocomplete="off"><div class="calc-result" id="basic-result" aria-live="polite">Ready</div><div class="calc-keypad" id="basic-keypad" data-target="basic-expression"><button type="button" data-value="clear" class="calc-key secondary">AC</button><button type="button" data-value="(" class="calc-key secondary">(</button><button type="button" data-value=")" class="calc-key secondary">)</button><button type="button" data-value="/" class="calc-key operator">÷</button><button type="button" data-value="7" class="calc-key">7</button><button type="button" data-value="8" class="calc-key">8</button><button type="button" data-value="9" class="calc-key">9</button><button type="button" data-value="*" class="calc-key operator">×</button><button type="button" data-value="4" class="calc-key">4</button><button type="button" data-value="5" class="calc-key">5</button><button type="button" data-value="6" class="calc-key">6</button><button type="button" data-value="-" class="calc-key operator">−</button><button type="button" data-value="1" class="calc-key">1</button><button type="button" data-value="2" class="calc-key">2</button><button type="button" data-value="3" class="calc-key">3</button><button type="button" data-value="+" class="calc-key operator">+</button><button type="button" data-value="0" class="calc-key zero">0</button><button type="button" data-value="." class="calc-key">.</button><button type="button" data-value="equals" class="calc-key equals">=</button></div></section>
+        <section class="calculator-panel hidden" id="scientific-calculator"><div class="calculator-heading"><div><span>ADVANCED</span><h2>Scientific calculator</h2></div><span class="calculator-local">Angles in radians</span></div><label class="calc-display-label" for="scientific-expression">Expression</label><input class="calc-display" id="scientific-expression" inputmode="decimal" placeholder="sin(pi / 2)" autocomplete="off"><div class="calc-result" id="scientific-result" aria-live="polite">Try sin, cos, tan, sqrt, log, ln, or pi.</div><div class="calc-keypad scientific-keypad" id="scientific-keypad" data-target="scientific-expression"><button type="button" data-value="sin(" class="calc-key secondary">sin</button><button type="button" data-value="cos(" class="calc-key secondary">cos</button><button type="button" data-value="tan(" class="calc-key secondary">tan</button><button type="button" data-value="sqrt(" class="calc-key secondary">√</button><button type="button" data-value="log(" class="calc-key secondary">log</button><button type="button" data-value="ln(" class="calc-key secondary">ln</button><button type="button" data-value="pi" class="calc-key secondary">π</button><button type="button" data-value="^" class="calc-key operator">xʸ</button><button type="button" data-value="7" class="calc-key">7</button><button type="button" data-value="8" class="calc-key">8</button><button type="button" data-value="9" class="calc-key">9</button><button type="button" data-value="/" class="calc-key operator">÷</button><button type="button" data-value="4" class="calc-key">4</button><button type="button" data-value="5" class="calc-key">5</button><button type="button" data-value="6" class="calc-key">6</button><button type="button" data-value="*" class="calc-key operator">×</button><button type="button" data-value="1" class="calc-key">1</button><button type="button" data-value="2" class="calc-key">2</button><button type="button" data-value="3" class="calc-key">3</button><button type="button" data-value="-" class="calc-key operator">−</button><button type="button" data-value="clear" class="calc-key secondary">AC</button><button type="button" data-value="0" class="calc-key">0</button><button type="button" data-value="." class="calc-key">.</button><button type="button" data-value="+" class="calc-key operator">+</button><button type="button" data-value="equals" class="calc-key equals">=</button></div></section>
+        <section class="calculator-panel graph-panel hidden" id="graph-calculator" aria-label="TI-84 style graphing calculator">
+          <div class="ti-shell">
+            <div class="ti-topbar"><div class="ti-brand">GRAPHING <span>CALCULATOR</span></div><div class="ti-status"><i></i> READY</div></div>
+            <div class="ti-body">
+              <div class="ti-screen-column">
+                <div class="ti-screen-frame"><div class="ti-screen-head"><span>Y= EDITOR</span><span>FUNC</span></div><form id="graph-form" class="ti-function-row"><label for="graph-expression">Y₁ =</label><input id="graph-expression" value="sin(x)" autocomplete="off" spellcheck="false" aria-label="Function Y1" placeholder="x^2"><button type="submit" aria-label="Plot graph">▶</button></form><div class="ti-window-row"><label>Xmin <input id="graph-xmin" type="number" value="-10" step="any"></label><label>Xmax <input id="graph-xmax" type="number" value="10" step="any"></label><label>Ymin <input id="graph-ymin" type="number" value="-10" step="any"></label><label>Ymax <input id="graph-ymax" type="number" value="10" step="any"></label></div><div class="graph-error" id="graph-error" role="status"></div><canvas id="graph-canvas" aria-label="Graph of the entered function"></canvas><div class="ti-screen-footer"><span id="graph-coordinate">X: 0.00&nbsp;&nbsp; Y: 0.00</span><span>RAD · REAL</span></div></div>
+                <p class="graph-help">Enter a function of x, then press GRAPH. Use WINDOW to set the viewing range.</p>
+              </div>
+              <div class="ti-keypad" id="graph-keypad" aria-label="Calculator keypad">
+                <div class="ti-key-row function-row"><button type="button" data-graph-action="y">Y=</button><button type="button" data-graph-action="window">WINDOW</button><button type="button" data-graph-action="zoom">ZOOM</button><button type="button" data-graph-action="trace">TRACE</button><button type="button" data-graph-action="graph" class="ti-graph-key">GRAPH</button></div>
+                <div class="ti-key-row function-row"><button type="button" data-graph-value="sin(">sin</button><button type="button" data-graph-value="cos(">cos</button><button type="button" data-graph-value="tan(">tan</button><button type="button" data-graph-value="^">xʸ</button><button type="button" data-graph-value="sqrt(">√</button></div>
+                <div class="ti-key-row"><button type="button" class="ti-special">2nd</button><button type="button" class="ti-special">MODE</button><button type="button" data-graph-action="delete">DEL</button><button type="button" data-graph-action="clear">CLEAR</button><button type="button" data-graph-value="/">÷</button></div>
+                <div class="ti-key-row"><button type="button" class="ti-special">ALPHA</button><button type="button" data-graph-value="x">X,T,θ,n</button><button type="button" data-graph-value="(" >(</button><button type="button" data-graph-value=")">)</button><button type="button" data-graph-value="*">×</button></div>
+                <div class="ti-key-row"><button type="button" data-graph-value="7">7</button><button type="button" data-graph-value="8">8</button><button type="button" data-graph-value="9">9</button><button type="button" data-graph-value="^2">x²</button><button type="button" data-graph-value="-">−</button></div>
+                <div class="ti-key-row"><button type="button" data-graph-value="4">4</button><button type="button" data-graph-value="5">5</button><button type="button" data-graph-value="6">6</button><button type="button" data-graph-value="pi">π</button><button type="button" data-graph-value="+">+</button></div>
+                <div class="ti-key-row"><button type="button" data-graph-value="1">1</button><button type="button" data-graph-value="2">2</button><button type="button" data-graph-value="3">3</button><button type="button" data-graph-value="e">e</button><button type="button" data-graph-action="enter" class="ti-enter-key">ENTER</button></div>
+                <div class="ti-key-row"><button type="button" data-graph-value="0">0</button><button type="button" data-graph-value=".">.</button><button type="button" data-graph-value=",">,</button><button type="button" data-graph-value="-">(−)</button><button type="button" data-graph-action="graph" class="ti-enter-key">PLOT</button></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="view settings-view hidden" id="settings-view">
+        <div class="settings-content"><div class="eyebrow"><span class="eyebrow-dot"></span> PREFERENCES</div><h1>Settings</h1><p class="settings-lede">Make Paper feel a little more like yours.</p>
+          <section class="settings-section"><div class="settings-section-title"><span class="settings-symbol">◐</span><div><h2>Appearance</h2><p>Choose how your workspace looks.</p></div></div><div class="setting-row"><div><strong>Theme</strong><span>Set a comfortable color palette.</span></div><select id="theme-select" aria-label="Theme"><option value="light">Light</option><option value="dark">Dark</option><option value="system">Use system setting</option></select></div></section>
+          <section class="settings-section"><div class="settings-section-title"><span class="settings-symbol">¶</span><div><h2>Note format</h2><p>Choose the default writing style.</p></div></div><div class="setting-row"><div><strong>Default format</strong><span>Changes the editor's writing helpers.</span></div><select id="format-select" aria-label="Default note format"><option value="plain">Plain text</option><option value="markdown">Markdown</option><option value="checklist">Checklist</option></select></div></section>
+          <section class="settings-section developer-section"><div class="settings-section-title"><span class="settings-symbol">⌘</span><div><h2>Developer</h2><p>Open the developer tools.</p></div></div><form id="developer-form" class="developer-form"><label for="developer-code">Access code</label><div class="code-row"><input id="developer-code" type="password" autocomplete="off" placeholder="Enter developer code"><button class="primary-button" type="submit">Unlock</button></div><p id="developer-error" class="developer-error" role="status"></p><p class="settings-footnote">For local development only: the code is checked in the browser and is visible in the site source.</p></form></section>
+        </div>
+      </section>
+
+      <section class="view games-view hidden" id="games-view">
+        <header class="games-header"><div class="games-brand"><div><strong>Games</strong><span>Choose a game to play</span></div></div><div class="games-header-actions"><button class="exit-button" id="exit-games" type="button">Exit site</button></div></header>
+        <section class="game-catalog" id="game-catalog-view">
+          <div class="game-hero"><div class="hero-copy"><div class="hero-kicker"><span></span> YOUR GAME SPACE</div><h1>Find your next<br>favorite game.</h1><p>Pick a game from your library and jump right in.</p></div><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-block">✦</div></div>
+          <section class="favorites-section hidden" id="favorites-section"><div class="favorites-heading"><div><span class="catalog-eyebrow">YOUR PICKS</span><h2>Favorites</h2></div><span>Quick access to your favorite games</span></div><div class="game-cards" id="favorite-games-list"></div></section>
+          <div class="catalog-heading"><div><span class="catalog-eyebrow">THE LIBRARY · A–Z</span><h2>All games</h2></div><label class="game-search"><span aria-hidden="true">⌕</span><input id="game-search" type="search" placeholder="Search games…" aria-label="Search games"><kbd>/</kbd></label></div>
+          <div class="catalog-meta"><span id="games-result-count">0 games</span><span>Choose a title to launch</span></div>
+          <div class="game-cards" id="games-library-list"></div>
+          <p class="no-games hidden" id="no-games-message">No games match that search.</p>
+          <p class="more-games-note">More games are on the way.</p>
+        </section>
+        <section class="game-player hidden" id="game-player-view">
+          <div class="player-toolbar"><button class="quiet-button" id="back-to-library" type="button">← All games</button><strong id="selected-game-title">Selected game</strong><div class="player-actions"><button class="quiet-button" id="fullscreen-game" type="button">Enter fullscreen</button></div></div>
+          <div class="game-frame-host" id="game-frame-host"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <dialog class="app-dialog features-dialog" id="features-dialog" aria-labelledby="features-title">
+    <button class="dialog-close" id="feature-popup-close" type="button" aria-label="Close">×</button>
+    <div class="dialog-symbol">✦</div><div class="eyebrow"><span class="eyebrow-dot"></span> A PRIVATE SPACE TO THINK</div>
+    <h2 id="features-title">Notes, ideas, and flashcards.</h2>
+    <p>Keep quick notes and build study sets in one calm workspace. Everything saves locally in this browser, so your notes stay private on this device.</p>
+    <div class="features-list"><span>✓ Notes save automatically</span><span>✓ Flashcards stay organized in sets</span><span>✓ No account or cloud sync</span></div>
+    <button class="primary-button" id="feature-popup-start" type="button">Start writing</button>
+  </dialog>
+  <dialog class="app-dialog delete-dialog" id="delete-confirm-dialog" aria-labelledby="delete-confirm-title">
+    <button class="dialog-close" id="confirm-delete-close" type="button" aria-label="Cancel">×</button>
+    <div class="delete-symbol">!</div><h2 id="delete-confirm-title">Delete this item?</h2><p id="delete-confirm-message"></p>
+    <div class="dialog-actions"><button class="quiet-button" id="confirm-delete-cancel" type="button">Cancel</button><button class="danger-button" id="confirm-delete-action" type="button">Delete permanently</button></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
